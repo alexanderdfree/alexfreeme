@@ -18,7 +18,7 @@ This repo is the **parent personal landing site for `alexfree.me`** (about / res
 
 `alexfree.me` currently resolves to a **separate** Fantasy Football ML Flask app (in repo `Fantasy_Football_ML_AWS`, not this one). The plan moves that app to `fantasy.alexfree.me` and makes this repo's static site the new root. The reason for subdomain-instead-of-subpath: the Fantasy app emits root-relative `/static`, `/api`, and `/health` paths and assumes it owns a host root, so a true `/fantasy/*` subpath would require invasive changes to that other repo. Hence the clean split + edge redirect.
 
-DNS is at **Namecheap** (not Route 53); TLS certs for CloudFront must be issued in **ACM `us-east-1`** regardless of bucket region.
+**DNS is in Route 53** (managed via the AWS CLI; hosted zone delegated from Namecheap 2026-06-07). Namecheap is now only the **registrar** — its nameservers are delegated to Route 53, and it still hosts **Private Email** (MX/SPF/autodiscover) — so add or edit DNS records in **Route 53, not Namecheap**. TLS certs for CloudFront must be issued in **ACM `us-east-1`** regardless of bucket region.
 
 ## Design tokens (reuse for visual continuity with the Fantasy app)
 
